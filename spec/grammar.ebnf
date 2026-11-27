@@ -1,0 +1,53 @@
+(* AVNI v0.1.3 grammar — normative for syntax, subject to §5 prose *)
+(* Encoding: UTF-8, no BOM. Line endings: LF or CRLF. *)
+(* Tokens are separated by ws1 where the grammar says ws1. *)
+
+document        = magic, { ( directive | comment | blank ) } ;
+magic           = "avni/1", newline ;
+
+directive       = metadata-dir | size-dir | palette-dir
+                | grid-dir | patch-dir ;
+
+metadata-dir    = name-dir | description-dir
+                | author-dir | license-dir ;
+
+name-dir        = "name",        ws1, text1, ws, newline ;
+description-dir = "description", ws1, text1, ws, newline ;
+author-dir      = "author",      ws1, text1, ws, newline ;
+license-dir     = "license",     ws1, text1, ws, newline ;
+
+size-dir        = "size",    ws1, int, "x", int, ws, newline ;
+
+palette-dir     = "palette", ws1, int, ws, newline,
+                  { palette-entry } ;
+palette-entry   = ws, key, ws1, color, ws, newline ;
+
+grid-dir        = "grid", ws, newline, { grid-row } ;
+grid-row        = ws, key, { key }, ws, newline ;
+
+patch-dir       = "patch", ws1, int, ws1, int, ws1, int, ws1, int,
+                  ws, newline, { patch-row } ;
+patch-row       = ws, key, { key }, ws, newline ;
+
+comment         = ws, "//", text, newline ;
+blank           = ws, newline ;
+
+key             = ascii-printable - ( ws | "#" | "/" | "-" ) ;
+color           = "#", hex, hex, hex, hex, hex, hex, [ hex, hex ]
+                | "-" ;
+hex             = "0".."9" | "a".."f" | "A".."F" ;
+int             = "0" | ( "1".."9", { "0".."9" } ) ;
+text            = { any-char - newline } ;
+text1           = ( any-char - newline - ws ), { any-char - newline } ;
+ws              = { " " | "\t" } ;
+ws1             = ( " " | "\t" ), { " " | "\t" } ;
+newline         = "\n" | "\r\n" ;
+ascii-printable = %x20-7E ;
+
+(* Notes:
+   - The final newline of the document MAY be omitted.
+   - Count-based termination (palette N, H rows) is not expressible
+     in EBNF; §5 prose is normative.
+   - Directive order is not expressible in EBNF; §5.1 governs.
+   - Keywords are matched with ASCII case folding only.
+*)
