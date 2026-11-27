@@ -1,0 +1,15 @@
+avni/1
+name heart
+description Red heart
+author Adeep AG
+size 4x3
+palette 3
+. -
+R #E63946
+d #9D0208
+grid
+.RR.
+RddR
+.RR.
+patch 1 1 2 1
+RR
