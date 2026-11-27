@@ -1,0 +1,15 @@
+avni/1
+size 3x3
+palette 2
+. -
+r #ff0000
+grid
+...
+...
+...
+patch 0 0 2 2
+rr
+rr
+patch 1 1 2 2
+..
+.r
