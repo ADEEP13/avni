@@ -1,0 +1,23 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Pillow (for PNG render)
+        run: pip install Pillow
+      - name: Validate spec examples
+        run: |
+          python reference/avni.py validate examples/avni-mark.avni
+          python reference/avni.py validate examples/heart.avni
+      - name: Conformance suite
+        run: python tests/run_tests.py
