@@ -1,0 +1,33 @@
+{
+  "version": "v0.1.3",
+  "vectors": [
+    {"file": "valid/p01-solid.avni",          "kind": "valid",   "sha256_file": "valid/p01-solid.rgba.sha256"},
+    {"file": "valid/p02-patch-on-empty.avni", "kind": "valid",   "sha256_file": "valid/p02-patch-on-empty.rgba.sha256"},
+    {"file": "valid/p03-palette-norm.avni",   "kind": "valid",   "sha256_file": "valid/p03-palette-norm.rgba.sha256"},
+    {"file": "valid/p04-overlap.avni",        "kind": "valid",   "sha256_file": "valid/p04-overlap.rgba.sha256"},
+    {"file": "valid/p05-canonical.avni",      "kind": "valid",   "sha256_file": "valid/p05-canonical.rgba.sha256"},
+    {"file": "valid/p06-overwritten-key.avni","kind": "valid",   "sha256_file": "valid/p06-overwritten-key.rgba.sha256"},
+    {"file": "valid/p07-no-trailing-nl.avni", "kind": "valid",   "sha256_file": "valid/p07-no-trailing-nl.rgba.sha256"},
+
+    {"file": "invalid/n01-short-row.avni",         "kind": "invalid", "line":  6, "class": "bounds"},
+    {"file": "invalid/n02-patch-oob.avni",         "kind": "invalid", "line":  8, "class": "bounds"},
+    {"file": "invalid/n03-unknown-key.avni",       "kind": "invalid", "line":  6, "class": "palette"},
+    {"file": "invalid/n04-empty-palette.avni",     "kind": "invalid", "line":  3, "class": "bounds"},
+    {"file": "invalid/n05-duplicate-key.avni",     "kind": "invalid", "line":  5, "class": "palette"},
+    {"file": "invalid/n06-palette-first.avni",     "kind": "invalid", "line":  2, "class": "structure"},
+    {"file": "invalid/n07-duplicate-size.avni",    "kind": "invalid", "line":  3, "class": "structure"},
+    {"file": "invalid/n08-reserved.avni",          "kind": "invalid", "line":  7, "class": "syntax"},
+    {"file": "invalid/n09-internal-ws.avni",       "kind": "invalid", "line":  6, "class": "syntax"},
+    {"file": "invalid/n10-leading-zero.avni",      "kind": "invalid", "line":  2, "class": "syntax"},
+    {"file": "invalid/n11-truncated-grid.avni",    "kind": "invalid", "line":  7, "class": "structure"},
+    {"file": "invalid/n12-missing-palette.avni",   "kind": "invalid", "line":  3, "class": "structure"},
+    {"file": "invalid/n13-non-ascii.avni",         "kind": "invalid", "line":  6, "class": "syntax"},
+    {"file": "invalid/n14-zero-dim.avni",          "kind": "invalid", "line":  2, "class": "bounds"},
+    {"file": "invalid/n15-size-after-grid.avni",   "kind": "invalid", "line":  7, "class": "structure"},
+    {"file": "invalid/n16-extra-row.avni",         "kind": "invalid", "line":  7, "class": "syntax"},
+    {"file": "invalid/n17-wrong-version.avni",     "kind": "invalid", "line":  1, "class": "version"},
+    {"file": "invalid/n18-palette-over-cap.avni",  "kind": "invalid", "line":  3, "class": "bounds"},
+    {"file": "invalid/n19-meta-after-size.avni",   "kind": "invalid", "line":  3, "class": "structure"},
+    {"file": "invalid/n20-palette-eof.avni",       "kind": "invalid", "line":  6, "class": "structure"}
+  ]
+}
