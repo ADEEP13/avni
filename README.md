@@ -2,7 +2,7 @@
 
 **A text-native image format for small, flat, low-color images.**
 
-Named for **V**aishnavi + **A**deep **A**G. Extension: `.avni`.
+ Extension: `.avni`.
 Media type: `application/vnd.avni` (registration pending).
 
 <p align="center">
