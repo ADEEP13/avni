@@ -1,0 +1,15 @@
+avni/1
+name heart
+size 8x7
+palette 3
+. -
+r #e63946
+d #9d0208
+grid
+.rr..rr.
+rddrrddr
+rddddddr
+rddddddr
+.rddddr.
+..rddr..
+...rr...
