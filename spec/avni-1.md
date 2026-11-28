@@ -694,8 +694,7 @@ valid and renders identically.
 
 ## 12. Reference implementation
 
-`reference/avni.py` — MIT. At `<stable URL>` (to be filled before IANA
-submission).
+`reference/avni.py` — MIT. At `https://github.com/ADEEP13/avni/releases/tag/v0.1.3` 
 
 ## 13. IANA considerations
 
